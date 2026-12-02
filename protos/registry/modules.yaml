@@ -1,0 +1,687 @@
+# protos/registry/modules.yaml
+#
+# Machine-readable manifest of every HAL module exposed over the proto layer.
+#
+# Fields:
+#   id           — wire identifier (must be unique and permanent; never reuse)
+#   proto_package — fully-qualified proto package name
+#   config_type  — fully-qualified proto type for the module Config message
+#   result_type  — fully-qualified proto type for the module Result message
+#   version      — integer; increment when the proto contract changes
+#   status       — "active" | "deprecated"
+#   source_path  — repo-relative path to the C++ header this proto was derived from
+#
+# Adding a module: append a new entry here and create protos/modules/<id>.proto.
+# No other file needs to change.
+
+modules:
+  - id: audio_interfaces
+    proto_package: hal.modules.audio_interfaces
+    config_type: hal.modules.audio_interfaces.Config
+    result_type: hal.modules.audio_interfaces.Result
+    version: 1
+    status: active
+    category: peripherals
+    source_path: src/audio_interfaces/audio_interfaces.h
+
+  - id: camera_interfaces
+    proto_package: hal.modules.camera_interfaces
+    config_type: hal.modules.camera_interfaces.Config
+    result_type: hal.modules.camera_interfaces.Result
+    version: 1
+    status: active
+    category: peripherals
+    source_path: src/camera_interfaces_lib/camera_interfaces_lib.h
+
+  - id: camera_module3
+    proto_package: hal.modules.camera_module3
+    config_type: hal.modules.camera_module3.Config
+    result_type: hal.modules.camera_module3.Result
+    version: 1
+    status: active
+    category: peripherals
+    source_path: src/camera_module3_lib/camera_module3_lib.h
+
+  - id: clock_and_timing
+    proto_package: hal.modules.clock_and_timing
+    config_type: hal.modules.clock_and_timing.Config
+    result_type: hal.modules.clock_and_timing.Result
+    version: 1
+    status: active
+    category: timing
+    source_path: src/clock_and_timing_lib/clock_and_timing_lib.h
+
+  - id: communication_interface
+    proto_package: hal.modules.communication_interface
+    config_type: hal.modules.communication_interface.Config
+    result_type: hal.modules.communication_interface.Result
+    version: 1
+    status: active
+    category: connectivity
+    source_path: src/communication_interface_lib/communication_interface_lib.h
+
+  - id: cpu
+    proto_package: hal.modules.cpu
+    config_type: hal.modules.cpu.Config
+    result_type: hal.modules.cpu.Result
+    version: 1
+    status: active
+    category: compute
+    source_path: src/cpu_lib/cpu_lib.h
+
+  - id: debug_and_development_interfaces
+    proto_package: hal.modules.debug_and_development_interfaces
+    config_type: hal.modules.debug_and_development_interfaces.Config
+    result_type: hal.modules.debug_and_development_interfaces.Result
+    version: 1
+    status: active
+    category: debug
+    source_path: src/debug_and_development_interfaces/debug_and_development_interfaces.h
+
+  - id: deep_learning_accelerator
+    proto_package: hal.modules.deep_learning_accelerator
+    config_type: hal.modules.deep_learning_accelerator.Config
+    result_type: hal.modules.deep_learning_accelerator.Result
+    version: 1
+    status: active
+    category: compute
+    source_path: src/deep_learning_accelerator_lib/deep_learning_accelerator_lib.h
+
+  - id: display_interfaces
+    proto_package: hal.modules.display_interfaces
+    config_type: hal.modules.display_interfaces.Config
+    result_type: hal.modules.display_interfaces.Result
+    version: 1
+    status: active
+    category: peripherals
+    source_path: src/display_interfaces/display_interfaces.h
+
+  - id: environmental
+    proto_package: hal.modules.environmental
+    config_type: hal.modules.environmental.Config
+    result_type: hal.modules.environmental.Result
+    version: 1
+    status: active
+    category: sensors
+    source_path: src/environmental_lib/environmental_lib.h
+
+  - id: ethernet
+    proto_package: hal.modules.ethernet
+    config_type: hal.modules.ethernet.Config
+    result_type: hal.modules.ethernet.Result
+    version: 1
+    status: active
+    category: connectivity
+    source_path: src/ethernet_lib/ethernet_lib.h
+
+  - id: ethernet_switch
+    proto_package: hal.modules.ethernet_switch
+    config_type: hal.modules.ethernet_switch.Config
+    result_type: hal.modules.ethernet_switch.Result
+    version: 1
+    status: active
+    category: connectivity
+    source_path: src/ethernet_switch_lib/ethernet_switch_lib.h
+
+  - id: external_connector
+    proto_package: hal.modules.external_connector
+    config_type: hal.modules.external_connector.Config
+    result_type: hal.modules.external_connector.Result
+    version: 1
+    status: active
+    category: connectivity
+    source_path: src/external_connector_lib/external_connector_lib.h
+
+  - id: functional_safety
+    proto_package: hal.modules.functional_safety
+    config_type: hal.modules.functional_safety.Config
+    result_type: hal.modules.functional_safety.Result
+    version: 1
+    status: active
+    category: safety
+    source_path: src/functional_safety_lib/functional_safety_lib.h
+
+  - id: gnss
+    proto_package: hal.modules.gnss
+    config_type: hal.modules.gnss.Config
+    result_type: hal.modules.gnss.Result
+    version: 1
+    status: active
+    category: sensors
+    source_path: src/gnss_lib/gnss_lib.h
+
+  - id: gpio
+    proto_package: hal.modules.gpio
+    config_type: hal.modules.gpio.Config
+    result_type: hal.modules.gpio.Result
+    version: 1
+    status: active
+    category: io
+    source_path: src/gpio_lib/gpio_lib.h
+
+  - id: gpu
+    proto_package: hal.modules.gpu
+    config_type: hal.modules.gpu.Config
+    result_type: hal.modules.gpu.Result
+    version: 1
+    status: active
+    category: compute
+    source_path: src/gpu_lib/gpu_lib.h
+
+  - id: imu
+    proto_package: hal.modules.imu
+    config_type: hal.modules.imu.Config
+    result_type: hal.modules.imu.Result
+    version: 1
+    status: active
+    category: sensors
+    source_path: src/imu_lib/imu_lib.h
+
+  - id: mcu_interface
+    proto_package: hal.modules.mcu_interface
+    config_type: hal.modules.mcu_interface.Config
+    result_type: hal.modules.mcu_interface.Result
+    version: 1
+    status: active
+    category: connectivity
+    source_path: src/mcu_interface_lib/mcu_interface_lib.h
+
+  - id: pcie
+    proto_package: hal.modules.pcie
+    config_type: hal.modules.pcie.Config
+    result_type: hal.modules.pcie.Result
+    version: 1
+    status: active
+    category: connectivity
+    source_path: src/pcie_lib/pcie_lib.h
+
+  - id: poe_hat
+    proto_package: hal.modules.poe_hat
+    config_type: hal.modules.poe_hat.Config
+    result_type: hal.modules.poe_hat.Result
+    version: 1
+    status: active
+    category: power
+    source_path: src/poe_hat_lib/poe_hat_lib.h
+
+  - id: power_management
+    proto_package: hal.modules.power_management
+    config_type: hal.modules.power_management.Config
+    result_type: hal.modules.power_management.Result
+    version: 1
+    status: active
+    category: power
+    source_path: src/power_management_lib/power_management_lib.h
+
+  - id: reliability
+    proto_package: hal.modules.reliability
+    config_type: hal.modules.reliability.Config
+    result_type: hal.modules.reliability.Result
+    version: 1
+    status: active
+    category: safety
+    source_path: src/reliability_lib/reliability_lib.h
+
+  - id: security_features
+    proto_package: hal.modules.security_features
+    config_type: hal.modules.security_features.Config
+    result_type: hal.modules.security_features.Result
+    version: 1
+    status: active
+    category: security
+    source_path: src/security_features_lib/security_features_lib.h
+
+  - id: sense_hat
+    proto_package: hal.modules.sense_hat
+    config_type: hal.modules.sense_hat.Config
+    result_type: hal.modules.sense_hat.Result
+    version: 1
+    status: active
+    category: sensors
+    source_path: src/sense_hat_lib/sense_hat_lib.h
+
+  - id: serializer_deserializer
+    proto_package: hal.modules.serializer_deserializer
+    config_type: hal.modules.serializer_deserializer.Config
+    result_type: hal.modules.serializer_deserializer.Result
+    version: 1
+    status: active
+    category: connectivity
+    source_path: src/serializer_deserializer_lib/serializer_deserializer_lib.h
+
+  - id: software_interface
+    proto_package: hal.modules.software_interface
+    config_type: hal.modules.software_interface.Config
+    result_type: hal.modules.software_interface.Result
+    version: 1
+    status: active
+    category: debug
+    source_path: src/software_interface_lib/software_interface_lib.h
+
+  - id: storage
+    proto_package: hal.modules.storage
+    config_type: hal.modules.storage.Config
+    result_type: hal.modules.storage.Result
+    version: 1
+    status: active
+    category: storage
+    source_path: src/storage_lib/storage_lib.h
+
+  - id: system_integration
+    proto_package: hal.modules.system_integration
+    config_type: hal.modules.system_integration.Config
+    result_type: hal.modules.system_integration.Result
+    version: 1
+    status: active
+    category: system
+    source_path: src/system_integration_lib/system_integration_lib.h
+
+  - id: system_memory
+    proto_package: hal.modules.system_memory
+    config_type: hal.modules.system_memory.Config
+    result_type: hal.modules.system_memory.Result
+    version: 1
+    status: active
+    category: compute
+    source_path: src/system_memory_lib/system_memory_lib.h
+
+  - id: thermal_management
+    proto_package: hal.modules.thermal_management
+    config_type: hal.modules.thermal_management.Config
+    result_type: hal.modules.thermal_management.Result
+    version: 1
+    status: active
+    category: sensors
+    source_path: src/thermal_management_lib/thermal_management_lib.h
+
+  - id: usb
+    proto_package: hal.modules.usb
+    config_type: hal.modules.usb.Config
+    result_type: hal.modules.usb.Result
+    version: 1
+    status: active
+    category: connectivity
+    source_path: src/usb_lib/usb_lib.h
+
+  - id: video_encode_decode
+    proto_package: hal.modules.video_encode_decode
+    config_type: hal.modules.video_encode_decode.Config
+    result_type: hal.modules.video_encode_decode.Result
+    version: 1
+    status: active
+    category: compute
+    source_path: src/video_encode_decode_lib/video_encode_decode_lib.h
+
+  - id: vision_accelerator
+    proto_package: hal.modules.vision_accelerator
+    config_type: hal.modules.vision_accelerator.Config
+    result_type: hal.modules.vision_accelerator.Result
+    version: 1
+    status: active
+    category: compute
+    source_path: src/vision_accelerator_lib/vision_accelerator_lib.h
+
+  - id: watchdog_and_reset
+    proto_package: hal.modules.watchdog_and_reset
+    config_type: hal.modules.watchdog_and_reset.Config
+    result_type: hal.modules.watchdog_and_reset.Result
+    version: 1
+    status: active
+    category: safety
+    source_path: src/watchdog_and_reset_lib/watchdog_and_reset_lib.h
+
+  - id: i2c
+    proto_package: hal.modules.i2c
+    config_type: hal.modules.i2c.Config
+    result_type: hal.modules.i2c.Result
+    version: 1
+    status: active
+    category: connectivity
+    source_path: src/i2c_lib/i2c_lib.h
+
+  - id: spi
+    proto_package: hal.modules.spi
+    config_type: hal.modules.spi.Config
+    result_type: hal.modules.spi.Result
+    version: 1
+    status: active
+    category: connectivity
+    source_path: src/spi_lib/spi_lib.h
+
+  - id: uart
+    proto_package: hal.modules.uart
+    config_type: hal.modules.uart.Config
+    result_type: hal.modules.uart.Result
+    version: 1
+    status: active
+    category: connectivity
+    source_path: src/uart_lib/uart_lib.h
+
+  - id: rtc
+    proto_package: hal.modules.rtc
+    config_type: hal.modules.rtc.Config
+    result_type: hal.modules.rtc.Result
+    version: 1
+    status: active
+    category: timing
+    source_path: src/rtc_lib/rtc_lib.h
+
+  - id: battery
+    proto_package: hal.modules.battery
+    config_type: hal.modules.battery.Config
+    result_type: hal.modules.battery.Result
+    version: 1
+    status: active
+    category: power
+    source_path: src/battery_lib/battery_lib.h
+
+  - id: nvme
+    proto_package: hal.modules.nvme
+    config_type: hal.modules.nvme.Config
+    result_type: hal.modules.nvme.Result
+    version: 1
+    status: active
+    category: storage
+    source_path: src/nvme_lib/nvme_lib.h
+
+  - id: emmc
+    proto_package: hal.modules.emmc
+    config_type: hal.modules.emmc.Config
+    result_type: hal.modules.emmc.Result
+    version: 1
+    status: active
+    category: storage
+    source_path: src/emmc_lib/emmc_lib.h
+
+  - id: can_bus
+    proto_package: hal.modules.can_bus
+    config_type: hal.modules.can_bus.Config
+    result_type: hal.modules.can_bus.Result
+    version: 1
+    status: active
+    category: connectivity
+    source_path: src/can_bus_lib/can_bus_lib.h
+
+  - id: rs485
+    proto_package: hal.modules.rs485
+    config_type: hal.modules.rs485.Config
+    result_type: hal.modules.rs485.Result
+    version: 1
+    status: active
+    category: connectivity
+    source_path: src/rs485_lib/rs485_lib.h
+
+  - id: analog_input
+    proto_package: hal.modules.analog_input
+    config_type: hal.modules.analog_input.Config
+    result_type: hal.modules.analog_input.Result
+    version: 1
+    status: active
+    category: io
+    source_path: src/analog_input_lib/analog_input_lib.h
+
+  - id: pwm_output
+    proto_package: hal.modules.pwm_output
+    config_type: hal.modules.pwm_output.Config
+    result_type: hal.modules.pwm_output.Result
+    version: 1
+    status: active
+    category: io
+    source_path: src/pwm_output_lib/pwm_output_lib.h
+
+  - id: sd_card
+    proto_package: hal.modules.sd_card
+    config_type: hal.modules.sd_card.Config
+    result_type: hal.modules.sd_card.Result
+    version: 1
+    status: active
+    category: storage
+    source_path: src/sd_card_lib/sd_card_lib.h
+
+  - id: bluetooth
+    proto_package: hal.modules.bluetooth
+    config_type: hal.modules.bluetooth.Config
+    result_type: hal.modules.bluetooth.Result
+    version: 1
+    status: active
+    category: connectivity
+    source_path: src/bluetooth_lib/bluetooth_lib.h
+
+  - id: mipi_csi
+    proto_package: hal.modules.mipi_csi
+    config_type: hal.modules.mipi_csi.Config
+    result_type: hal.modules.mipi_csi.Result
+    version: 1
+    status: active
+    category: peripherals
+    source_path: src/mipi_csi_lib/mipi_csi_lib.h
+
+  - id: mipi_dsi
+    proto_package: hal.modules.mipi_dsi
+    config_type: hal.modules.mipi_dsi.Config
+    result_type: hal.modules.mipi_dsi.Result
+    version: 1
+    status: active
+    category: peripherals
+    source_path: src/mipi_dsi_lib/mipi_dsi_lib.h
+
+  - id: accelerometer
+    proto_package: hal.modules.accelerometer
+    config_type: hal.modules.accelerometer.Config
+    result_type: hal.modules.accelerometer.Result
+    version: 1
+    status: active
+    category: sensors
+    source_path: src/accelerometer_lib/accelerometer_lib.h
+
+# Canonical source map for tracking a module across the three layers.
+# proto_path   - wire/API contract
+# source_path  - native HAL interface and implementation directory
+# test_path    - native HAL test entry point
+# null means the proto contract exists, but the native HAL/test is not implemented yet.
+tracking:
+  audio_interfaces:
+    proto_path: protos/modules/audio_interfaces.proto
+    source_path: src/audio_interfaces/audio_interfaces.h
+    test_path: tests/audio_interfaces/main.cpp
+  camera_interfaces:
+    proto_path: protos/modules/camera_interfaces.proto
+    source_path: src/camera_interfaces_lib/camera_interfaces_lib.h
+    test_path: tests/camera_interfaces/main.cpp
+  camera_module3:
+    proto_path: protos/modules/camera_module3.proto
+    source_path: src/camera_module3_lib/camera_module3_lib.h
+    test_path: tests/camera_module3/main.cpp
+  clock_and_timing:
+    proto_path: protos/modules/clock_and_timing.proto
+    source_path: src/clock_and_timing_lib/clock_and_timing_lib.h
+    test_path: tests/clock_and_timing/main.cpp
+  communication_interface:
+    proto_path: protos/modules/communication_interface.proto
+    source_path: src/communication_interface_lib/communication_interface_lib.h
+    test_path: tests/communication_interface/main.cpp
+  cpu:
+    proto_path: protos/modules/cpu.proto
+    source_path: src/cpu_lib/cpu_lib.h
+    test_path: tests/cpu/main.cpp
+  debug_and_development_interfaces:
+    proto_path: protos/modules/debug_and_development_interfaces.proto
+    source_path: src/debug_and_development_interfaces/debug_and_development_interfaces.h
+    test_path: tests/debug_and_development_interfaces/main.cpp
+  deep_learning_accelerator:
+    proto_path: protos/modules/deep_learning_accelerator.proto
+    source_path: src/deep_learning_accelerator_lib/deep_learning_accelerator_lib.h
+    test_path: tests/deep_learning_accelerator/main.cpp
+  display_interfaces:
+    proto_path: protos/modules/display_interfaces.proto
+    source_path: src/display_interfaces/display_interfaces.h
+    test_path: tests/display_interfaces/main.cpp
+  environmental:
+    proto_path: protos/modules/environmental.proto
+    source_path: src/environmental_lib/environmental_lib.h
+    test_path: tests/environmental/main.cpp
+  ethernet:
+    proto_path: protos/modules/ethernet.proto
+    source_path: src/ethernet_lib/ethernet_lib.h
+    test_path: tests/ethernet/main.cpp
+  ethernet_switch:
+    proto_path: protos/modules/ethernet_switch.proto
+    source_path: src/ethernet_switch_lib/ethernet_switch_lib.h
+    test_path: tests/ethernet_switch/main.cpp
+  external_connector:
+    proto_path: protos/modules/external_connector.proto
+    source_path: src/external_connector_lib/external_connector_lib.h
+    test_path: tests/external_connector/main.cpp
+  functional_safety:
+    proto_path: protos/modules/functional_safety.proto
+    source_path: src/functional_safety_lib/functional_safety_lib.h
+    test_path: tests/functional_safety/main.cpp
+  gnss:
+    proto_path: protos/modules/gnss.proto
+    source_path: src/gnss_lib/gnss_lib.h
+    test_path: tests/gnss/main.cpp
+  gpio:
+    proto_path: protos/modules/gpio.proto
+    source_path: src/gpio_lib/gpio_lib.h
+    test_path: tests/gpio/main.cpp
+  gpu:
+    proto_path: protos/modules/gpu.proto
+    source_path: src/gpu_lib/gpu_lib.h
+    test_path: tests/gpu/main.cpp
+  imu:
+    proto_path: protos/modules/imu.proto
+    source_path: src/imu_lib/imu_lib.h
+    test_path: tests/imu/main.cpp
+  mcu_interface:
+    proto_path: protos/modules/mcu_interface.proto
+    source_path: src/mcu_interface_lib/mcu_interface_lib.h
+    test_path: tests/mcu_interface/main.cpp
+  pcie:
+    proto_path: protos/modules/pcie.proto
+    source_path: src/pcie_lib/pcie_lib.h
+    test_path: tests/pcie/main.cpp
+  poe_hat:
+    proto_path: protos/modules/poe_hat.proto
+    source_path: src/poe_hat_lib/poe_hat_lib.h
+    test_path: tests/poe_hat/main.cpp
+  power_management:
+    proto_path: protos/modules/power_management.proto
+    source_path: src/power_management_lib/power_management_lib.h
+    test_path: tests/power_management/main.cpp
+  reliability:
+    proto_path: protos/modules/reliability.proto
+    source_path: src/reliability_lib/reliability_lib.h
+    test_path: tests/reliability/main.cpp
+  security_features:
+    proto_path: protos/modules/security_features.proto
+    source_path: src/security_features_lib/security_features_lib.h
+    test_path: tests/security_features/main.cpp
+  sense_hat:
+    proto_path: protos/modules/sense_hat.proto
+    source_path: src/sense_hat_lib/sense_hat_lib.h
+    test_path: tests/sense_hat/main.cpp
+  serializer_deserializer:
+    proto_path: protos/modules/serializer_deserializer.proto
+    source_path: src/serializer_deserializer_lib/serializer_deserializer_lib.h
+    test_path: tests/serializer_deserializer/main.cpp
+  software_interface:
+    proto_path: protos/modules/software_interface.proto
+    source_path: src/software_interface_lib/software_interface_lib.h
+    test_path: tests/software_interface/main.cpp
+  storage:
+    proto_path: protos/modules/storage.proto
+    source_path: src/storage_lib/storage_lib.h
+    test_path: tests/storage/main.cpp
+  system_integration:
+    proto_path: protos/modules/system_integration.proto
+    source_path: src/system_integration_lib/system_integration_lib.h
+    test_path: tests/system_integration/main.cpp
+  system_memory:
+    proto_path: protos/modules/system_memory.proto
+    source_path: src/system_memory_lib/system_memory_lib.h
+    test_path: tests/system_memory/main.cpp
+  thermal_management:
+    proto_path: protos/modules/thermal_management.proto
+    source_path: src/thermal_management_lib/thermal_management_lib.h
+    test_path: tests/thermal_management/main.cpp
+  usb:
+    proto_path: protos/modules/usb.proto
+    source_path: src/usb_lib/usb_lib.h
+    test_path: tests/usb/main.cpp
+  video_encode_decode:
+    proto_path: protos/modules/video_encode_decode.proto
+    source_path: src/video_encode_decode_lib/video_encode_decode_lib.h
+    test_path: tests/video_encode_decode/main.cpp
+  vision_accelerator:
+    proto_path: protos/modules/vision_accelerator.proto
+    source_path: src/vision_accelerator_lib/vision_accelerator_lib.h
+    test_path: tests/vision_accelerator/main.cpp
+  watchdog_and_reset:
+    proto_path: protos/modules/watchdog_and_reset.proto
+    source_path: src/watchdog_and_reset_lib/watchdog_and_reset_lib.h
+    test_path: tests/watchdog_and_reset/main.cpp
+
+  accelerometer:
+    proto_path: protos/modules/accelerometer.proto
+    source_path: src/accelerometer_lib/accelerometer_lib.h
+    test_path: tests/accelerometer/main.cpp
+  analog_input:
+    proto_path: protos/modules/analog_input.proto
+    source_path: src/analog_input_lib/analog_input_lib.h
+    test_path: tests/analog_input/main.cpp
+  battery:
+    proto_path: protos/modules/battery.proto
+    source_path: src/battery_lib/battery_lib.h
+    test_path: tests/battery/main.cpp
+  bluetooth:
+    proto_path: protos/modules/bluetooth.proto
+    source_path: src/bluetooth_lib/bluetooth_lib.h
+    test_path: tests/bluetooth/main.cpp
+  can_bus:
+    proto_path: protos/modules/can_bus.proto
+    source_path: src/can_bus_lib/can_bus_lib.h
+    test_path: tests/can_bus/main.cpp
+  emmc:
+    proto_path: protos/modules/emmc.proto
+    source_path: src/emmc_lib/emmc_lib.h
+    test_path: tests/emmc/main.cpp
+  i2c:
+    proto_path: protos/modules/i2c.proto
+    source_path: src/i2c_lib/i2c_lib.h
+    test_path: tests/i2c/main.cpp
+  mipi_csi:
+    proto_path: protos/modules/mipi_csi.proto
+    source_path: src/mipi_csi_lib/mipi_csi_lib.h
+    test_path: tests/mipi_csi/main.cpp
+  mipi_dsi:
+    proto_path: protos/modules/mipi_dsi.proto
+    source_path: src/mipi_dsi_lib/mipi_dsi_lib.h
+    test_path: tests/mipi_dsi/main.cpp
+  nvme:
+    proto_path: protos/modules/nvme.proto
+    source_path: src/nvme_lib/nvme_lib.h
+    test_path: tests/nvme/main.cpp
+  pwm_output:
+    proto_path: protos/modules/pwm_output.proto
+    source_path: src/pwm_output_lib/pwm_output_lib.h
+    test_path: tests/pwm_output/main.cpp
+  rs485:
+    proto_path: protos/modules/rs485.proto
+    source_path: src/rs485_lib/rs485_lib.h
+    test_path: tests/rs485/main.cpp
+  rtc:
+    proto_path: protos/modules/rtc.proto
+    source_path: src/rtc_lib/rtc_lib.h
+    test_path: tests/rtc/main.cpp
+  sd_card:
+    proto_path: protos/modules/sd_card.proto
+    source_path: src/sd_card_lib/sd_card_lib.h
+    test_path: tests/sd_card/main.cpp
+  spi:
+    proto_path: protos/modules/spi.proto
+    source_path: src/spi_lib/spi_lib.h
+    test_path: tests/spi/main.cpp
+  uart:
+    proto_path: protos/modules/uart.proto
+    source_path: src/uart_lib/uart_lib.h
+    test_path: tests/uart/main.cpp

@@ -1,0 +1,22 @@
+Camera Interfaces review — ✅ COMPLETED
+========================================
+
+Four-mode status: one-shot PASS; long-term PASS through the shared runner;
+monitoring PASS through the shared runner; event-based PASS through the shared
+runner.
+
+## Improvements implemented
+
+1. ✅ **Injected SysfsProvider/CommandProvider** — `RealSysfsProvider` for
+   production, `FakeSysfsProvider` for deterministic native CI testing.
+2. ✅ **Typed metrics with availability state** — Tests report camera count,
+   V4L2 nodes, and format support as typed `Value` metrics.
+3. ✅ **SKIPPED/UNAVAILABLE for absent hardware** — Tests use structured
+   PASS/FAIL/WARNING status instead of raw string output.
+4. ✅ **Periodic-safe subset** — 11 enumeration/format tests safe for monitoring/
+   long-term/event modes; 12 one-shot-only tests (ISP pipeline, auto-controls).
+5. ✅ **Split non-mutating enumeration from capture diagnostics** —
+   `getPeriodicSafeTests()` returns only enumeration/format checks;
+   `getOneShotOnlyTests()` returns ISP and auto-control tests.
+6. ✅ **Provider injection constructor** — Accepts `SysfsProvider` and
+   `CommandProvider` for dependency injection.

@@ -1,0 +1,22 @@
+Audio Interfaces review — ✅ COMPLETED
+======================================
+
+Four-mode status: one-shot PASS; long-term PASS through the shared runner;
+monitoring PASS through the shared runner; event-based PASS through the shared
+runner.
+
+## Improvements implemented
+
+1. ✅ **Injected SysfsProvider/CommandProvider** — `RealSysfsProvider` for
+   production, `FakeSysfsProvider` for deterministic native CI testing.
+2. ✅ **Typed metrics with availability state** — All tests report card count,
+   device presence, channel counts, and DMA status as typed `Value` metrics.
+3. ✅ **SKIPPED/UNAVAILABLE for absent hardware** — Tests use structured
+   PASS/FAIL/WARNING status instead of raw string output.
+4. ✅ **Periodic-safe subset** — 5 enumeration/health tests safe for monitoring/
+   long-term/event modes; 3 one-shot-only tests (device open, active stream).
+5. ✅ **Split non-mutating enumeration from playback/capture diagnostics** —
+   `getPeriodicSafeTests()` returns only enumeration/health checks;
+   `getOneShotOnlyTests()` returns device access tests.
+6. ✅ **Provider injection constructor** — Accepts `SysfsProvider` and
+   `CommandProvider` for dependency injection.
