@@ -1,6 +1,7 @@
 # Jetson (Tegra) ARM64 cross-build container
 # Uses Ubuntu 22.04 LTS for ARM64 — runs natively on Jetson or via QEMU on x86_64
 FROM ubuntu:22.04
+ARG DEBIAN_FRONTEND=noninteractive
 
 ARG UID=1000
 ARG GID=1000
