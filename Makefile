@@ -50,22 +50,36 @@ list: ## List available test applications
 # --init: use tini as PID 1 to properly propagate signals to child processes (e.g. ninja)
 # ccache volume: persist compilation cache across docker runs
 # QEMU check for ARM64 emulation (check binfmt interpreter exists)
-QEMU_AVAILABLE := $(shell test -f /usr/bin/qemu-aarch64-static && echo yes || echo no)
+# arm64 emulation is registered in the kernel (binfmt_misc) by `make setup`;
+# no host qemu-user-static package is needed.
+QEMU_AVAILABLE := $(shell test -e /proc/sys/fs/binfmt_misc/qemu-aarch64 && echo yes || echo no)
 
-DOCKER_RUN := docker run --rm -t --init --platform linux/arm64 -v $(PWD):/workspace -v ccache-arches:/home/arches/.ccache $(DOCKER_IMAGE) bash -c
+# Only ask for a TTY when there is one, so CI/basecamp runs work unattended.
+DOCKER_TTY := $(shell [ -t 0 ] && echo -t)
+DOCKER_RUN := docker run --rm $(DOCKER_TTY) --init --platform linux/arm64 -v $(CURDIR):/workspace -v ccache-arches:/home/arches/.ccache $(DOCKER_IMAGE) bash -c
 
-docker-install: ## Install Docker if not present
-	@if ! command -v docker > /dev/null 2>&1; then \
-		echo "Docker not found. Installing Docker..."; \
-		sudo apt update && sudo apt install -y docker.io; \
-	else \
-		echo "Docker is already installed."; \
-	fi
+# Host prerequisites. Never uses sudo: Docker must already be installed and
+# the current user must be in the docker group. Everything else (buildx,
+# emulation, toolchains) is fetched through Docker into $$HOME.
+.PHONY: setup docker-install
+setup: docker-install ## Prepare host: Docker access, buildx, emulation (no sudo)
+	@docker buildx version >/dev/null 2>&1 || { \
+		echo "Installing docker buildx plugin into $$HOME/.docker/cli-plugins..."; \
+		mkdir -p "$$HOME/.docker/cli-plugins" && \
+		c=$$(docker create docker/buildx-bin /buildx) && \
+		docker cp "$$c:/buildx" "$$HOME/.docker/cli-plugins/docker-buildx" && \
+		docker rm "$$c" >/dev/null; }
+	@[ -e /proc/sys/fs/binfmt_misc/qemu-aarch64 ] || docker run --privileged --rm tonistiigi/binfmt --install arm64
+	@echo "Host is ready."
+
+docker-install: ## Verify Docker is installed and usable without sudo
+	@command -v docker >/dev/null 2>&1 || { echo "ERROR: Docker is not installed. Ask an admin to install it and add $$(id -un) to the docker group."; exit 1; }
+	@docker info >/dev/null 2>&1 || { echo "ERROR: cannot reach the Docker daemon as $$(id -un). Add this user to the docker group."; exit 1; }
 
 docker-image: docker-install ## Build Docker image if not exists
 	@if ! docker image inspect $(DOCKER_IMAGE) >/dev/null 2>&1; then \
 		echo "Building Docker image $(DOCKER_IMAGE)..."; \
-		make -C docker build; \
+		$(MAKE) -C docker build; \
 	else \
 		echo "Docker image $(DOCKER_IMAGE) already exists."; \
 	fi
@@ -75,7 +89,7 @@ docker-configure: docker-image ## Configure project with Docker/Ninja
 	@if [ "$(QEMU_AVAILABLE)" = "yes" ]; then \
 		$(DOCKER_RUN) "mkdir -p $(DOCKER_CROSS_BUILD_DIR) && cd $(DOCKER_CROSS_BUILD_DIR) && cmake -GNinja /workspace"; \
 	else \
-		echo "  QEMU user-static not available. Install with: sudo apt-get install qemu-user-static"; \
+		echo "ERROR: arm64 emulation (binfmt) not available. Run 'make setup' (no sudo needed)."; exit 1; \
 	fi
 
 docker: docker-build ## Single-command Docker cross-build (alias for docker-build)
@@ -85,7 +99,7 @@ docker-build: docker-image ## Build project with Docker/Ninja
 	@if [ "$(QEMU_AVAILABLE)" = "yes" ]; then \
 		$(DOCKER_RUN) "if [ ! -f $(DOCKER_CROSS_BUILD_DIR)/build.ninja ]; then mkdir -p $(DOCKER_CROSS_BUILD_DIR) && cd $(DOCKER_CROSS_BUILD_DIR) && cmake -GNinja /workspace; fi && cd $(DOCKER_CROSS_BUILD_DIR) && ninja -j$(JOBS)"; \
 	else \
-		echo "  QEMU user-static not available. Install with: sudo apt-get install qemu-user-static"; \
+		echo "ERROR: arm64 emulation (binfmt) not available. Run 'make setup' (no sudo needed)."; exit 1; \
 	fi
 
 docker-clean: docker-image ## Clean Docker build artifacts
@@ -93,15 +107,15 @@ docker-clean: docker-image ## Clean Docker build artifacts
 	@if [ "$(QEMU_AVAILABLE)" = "yes" ]; then \
 		$(DOCKER_RUN) "rm -rf $(DOCKER_CROSS_BUILD_DIR)"; \
 	else \
-		echo "  QEMU user-static not available. Install with: sudo apt-get install qemu-user-static"; \
+		echo "ERROR: arm64 emulation (binfmt) not available. Run 'make setup' (no sudo needed)."; exit 1; \
 	fi
 
 docker-shell: docker-image ## Start Docker shell for development
 	@echo "Starting Docker shell for development..."
 	@if [ "$(QEMU_AVAILABLE)" = "yes" ]; then \
-		docker run -it --rm --platform linux/arm64 -v $(PWD):/workspace -v ccache-arches:/home/arches/.ccache $(DOCKER_IMAGE) bash; \
+		docker run -it --rm --platform linux/arm64 -v $(CURDIR):/workspace -v ccache-arches:/home/arches/.ccache $(DOCKER_IMAGE) bash; \
 	else \
-		echo "  QEMU user-static not available. Install with: sudo apt-get install qemu-user-static"; \
+		echo "ERROR: arm64 emulation (binfmt) not available. Run 'make setup' (no sudo needed)."; exit 1; \
 	fi
 
 docker-test: docker-build ## Run CTest inside Docker (ARM64 via QEMU)
@@ -109,7 +123,7 @@ docker-test: docker-build ## Run CTest inside Docker (ARM64 via QEMU)
 	@if [ "$(QEMU_AVAILABLE)" = "yes" ]; then \
 		$(DOCKER_RUN) "cd $(DOCKER_CROSS_BUILD_DIR) && ctest --output-on-failure -j$(JOBS)"; \
 	else \
-		echo "  QEMU user-static not available. Install with: sudo apt-get install qemu-user-static"; \
+		echo "ERROR: arm64 emulation (binfmt) not available. Run 'make setup' (no sudo needed)."; exit 1; \
 	fi
 
 docker-package-deb: docker-build ## Generate DEB package (cross/ARM64)
@@ -117,7 +131,7 @@ docker-package-deb: docker-build ## Generate DEB package (cross/ARM64)
 	@if [ "$(QEMU_AVAILABLE)" = "yes" ]; then \
 		$(DOCKER_RUN) "cd $(DOCKER_CROSS_BUILD_DIR) && cpack -G DEB"; \
 	else \
-		echo "  QEMU user-static not available. Install with: sudo apt-get install qemu-user-static"; \
+		echo "ERROR: arm64 emulation (binfmt) not available. Run 'make setup' (no sudo needed)."; exit 1; \
 	fi
 
 docker-package-rpm: docker-build ## Generate RPM package (cross/ARM64)
@@ -125,7 +139,7 @@ docker-package-rpm: docker-build ## Generate RPM package (cross/ARM64)
 	@if [ "$(QEMU_AVAILABLE)" = "yes" ]; then \
 		$(DOCKER_RUN) "cd $(DOCKER_CROSS_BUILD_DIR) && cpack -G RPM"; \
 	else \
-		echo "  QEMU user-static not available. Install with: sudo apt-get install qemu-user-static"; \
+		echo "ERROR: arm64 emulation (binfmt) not available. Run 'make setup' (no sudo needed)."; exit 1; \
 	fi
 
 docker-package-ipk: docker-build ## Generate IPK package (cross/ARM64)
@@ -133,7 +147,7 @@ docker-package-ipk: docker-build ## Generate IPK package (cross/ARM64)
 	@if [ "$(QEMU_AVAILABLE)" = "yes" ]; then \
 		$(DOCKER_RUN) "cd $(DOCKER_CROSS_BUILD_DIR) && cmake --build . --target package_ipk"; \
 	else \
-		echo "  QEMU user-static not available. Install with: sudo apt-get install qemu-user-static"; \
+		echo "ERROR: arm64 emulation (binfmt) not available. Run 'make setup' (no sudo needed)."; exit 1; \
 	fi
 
 docker-package: docker-package-deb docker-package-ipk ## Generate DEB + IPK (cross/ARM64)
@@ -163,8 +177,8 @@ doc: docker-image ## Generate Doxygen documentation (in Docker)
 
 setup-completion:
 	@echo "Setting up bash completion for make..."
-	@if ! grep -q "source $(PWD)/make_completion.bash" ~/.bashrc; then \
-		echo "source $(PWD)/make_completion.bash" >> ~/.bashrc; \
+	@if ! grep -q "source $(CURDIR)/make_completion.bash" ~/.bashrc; then \
+		echo "source $(CURDIR)/make_completion.bash" >> ~/.bashrc; \
 		echo "Added completion to ~/.bashrc. Restart your shell or run 'source ~/.bashrc' to activate."; \
 	else \
 		echo "Completion already set up in ~/.bashrc."; \
