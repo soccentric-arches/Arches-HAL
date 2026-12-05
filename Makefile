@@ -49,10 +49,12 @@ list: ## List available test applications
 # -t: allocate a pseudo-TTY so Ctrl-C (SIGINT) is forwarded to the container
 # --init: use tini as PID 1 to properly propagate signals to child processes (e.g. ninja)
 # ccache volume: persist compilation cache across docker runs
-# QEMU check for ARM64 emulation (check binfmt interpreter exists)
+# ARM64 emulation
 # arm64 emulation is registered in the kernel (binfmt_misc) by `make setup`;
 # no host qemu-user-static package is needed.
-QEMU_AVAILABLE := $(shell test -e /proc/sys/fs/binfmt_misc/qemu-aarch64 && echo yes || echo no)
+# Not probed from the host: binfmt_misc is not visible everywhere, and docker run
+# --platform fails loudly by itself when emulation is missing.
+QEMU_AVAILABLE ?= yes
 
 # Only ask for a TTY when there is one, so CI/basecamp runs work unattended.
 DOCKER_TTY := $(shell [ -t 0 ] && echo -t)
