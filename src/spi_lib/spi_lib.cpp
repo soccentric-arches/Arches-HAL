@@ -2,7 +2,7 @@
  * @file spi_lib.cpp
  * @brief Implementation file for SpiTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "spi_lib.h"
 #include <algorithm>

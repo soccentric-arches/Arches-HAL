@@ -7,7 +7,7 @@
  *        CAN tests use SocketCAN (can0) if a MCP2515 or SN65HVD230 HAT is
  * fitted.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 
 #include "external_connector_lib.h"

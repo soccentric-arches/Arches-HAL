@@ -3,7 +3,7 @@
  * @brief Implementation file for CommunicationInterfaceTesting class
  *        Targeted at Raspberry Pi 5 platform.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "communication_interface_lib.h"
 #include "../platform_rpi5.h"

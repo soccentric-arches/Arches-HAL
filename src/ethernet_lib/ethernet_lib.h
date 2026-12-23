@@ -5,7 +5,7 @@
  * @file ethernet_lib.h
  * @brief Header file for EthernetTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef ETHERNETTESTING_H
 #define ETHERNETTESTING_H
 #include "lib_base.h"

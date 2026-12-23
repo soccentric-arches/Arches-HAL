@@ -2,7 +2,7 @@
  * @file spi_lib.h
  * @brief Header file for SpiTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef SPITESTING_H
 #define SPITESTING_H
 #include "lib_base.h"

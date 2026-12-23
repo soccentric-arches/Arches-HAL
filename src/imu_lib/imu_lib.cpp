@@ -7,7 +7,7 @@
  *        gyroscope, and magnetometer channels via /sys/bus/iio/devices/.
  *        If no IMU is connected, tests pass with an informational warning.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 
 #include "imu_lib.h"

@@ -2,7 +2,7 @@
  * @file audio_interfaces.h
  * @brief Header file for AudioInterfaces class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * Improvements implemented:
  * - Injected SysfsProvider/CommandProvider for deterministic testing

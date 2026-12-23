@@ -2,7 +2,7 @@
  * @file nvme_lib.cpp
  * @brief Implementation file for NvmeTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "nvme_lib.h"
 #include <iterator>

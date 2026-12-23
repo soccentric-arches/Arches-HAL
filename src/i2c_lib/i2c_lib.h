@@ -2,7 +2,7 @@
  * @file i2c_lib.h
  * @brief Header file for I2cTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef I2CTESTING_H
 #define I2CTESTING_H
 #include "lib_base.h"

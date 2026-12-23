@@ -2,7 +2,7 @@
  * @file provider_base.h
  * @brief Abstract provider interfaces for hardware access injection
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * All HAL modules use these provider interfaces to decouple hardware access
  * from test logic.  Production code uses SystemProvider (real sysfs, I2C,

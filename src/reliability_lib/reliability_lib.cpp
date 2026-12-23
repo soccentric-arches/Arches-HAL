@@ -7,7 +7,7 @@
  *        Physical burn-in, solder-joint, and thermal-cycling procedures cannot
  *        be performed programmatically; those tests report observable proxies.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 
 #include "reliability_lib.h"

@@ -2,7 +2,7 @@
  * @file i2c_lib.cpp
  * @brief Implementation file for I2cTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "i2c_lib.h"
 #include <iterator>

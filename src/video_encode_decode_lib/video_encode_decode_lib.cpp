@@ -3,7 +3,7 @@
  * @brief Implementation file for VideoEncodeDecodeTesting class – Raspberry Pi
  * 5
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC *
+ * @copyright (C) SOCCENTRIC LLC *
  * Pi5 video codec hardware specifications (BCM2712 VPU / RP1):
  *   bcm2835-codec (V4L2 M2M firmware codec via VPU):
  *     - H.264 encode up to 1920×1080 @ 60 fps

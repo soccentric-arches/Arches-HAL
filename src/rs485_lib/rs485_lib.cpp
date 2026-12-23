@@ -2,7 +2,7 @@
  * @file rs485_lib.cpp
  * @brief Implementation file for Rs485Testing class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "rs485_lib.h"
 #include <iterator>

@@ -3,7 +3,7 @@
  * @brief Implementation file for ClockAndTimingTesting class
  *        Targets Raspberry Pi 5 platform.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "clock_and_timing_lib.h"
 #include "../platform_rpi5.h"

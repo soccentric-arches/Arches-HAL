@@ -2,7 +2,7 @@
  * @file poe_hat_lib.h
  * @brief Header file for PoeHatTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef POEHATTESTING_H
 #define POEHATTESTING_H
 #include "lib_base.h"

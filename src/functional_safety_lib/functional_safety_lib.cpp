@@ -7,7 +7,7 @@
  *        map Jetson-specific tests (lockstep CPU, ASIL rails) to Pi5
  * equivalents.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 
 #include "functional_safety_lib.h"

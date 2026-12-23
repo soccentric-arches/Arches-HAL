@@ -2,7 +2,7 @@
  * @file mipi_csi_lib.cpp
  * @brief Implementation file for MipiCsiTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "mipi_csi_lib.h"
 #include <iterator>

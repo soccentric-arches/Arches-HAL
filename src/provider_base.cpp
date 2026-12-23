@@ -2,7 +2,7 @@
  * @file provider_base.cpp
  * @brief Implementation of provider interfaces
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 #include "provider_base.h"
 

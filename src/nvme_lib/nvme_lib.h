@@ -2,7 +2,7 @@
  * @file nvme_lib.h
  * @brief Header file for NvmeTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef NVMETESTING_H
 #define NVMETESTING_H
 #include "lib_base.h"

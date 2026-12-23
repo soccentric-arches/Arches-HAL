@@ -2,7 +2,7 @@
  * @file accelerometer_lib.cpp
  * @brief Implementation file for AccelerometerTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "accelerometer_lib.h"
 

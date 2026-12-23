@@ -2,7 +2,7 @@
  * @file mipi_dsi_lib.cpp
  * @brief Implementation file for MipiDsiTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "mipi_dsi_lib.h"
 #include <iterator>

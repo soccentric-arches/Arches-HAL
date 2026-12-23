@@ -2,7 +2,7 @@
  * @file can_bus_lib.cpp
  * @brief Implementation file for CanBusTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "can_bus_lib.h"
 #include <iterator>

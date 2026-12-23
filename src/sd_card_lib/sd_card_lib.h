@@ -2,7 +2,7 @@
  * @file sd_card_lib.h
  * @brief Header file for SdCardTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef SDCARDTESTING_H
 #define SDCARDTESTING_H
 #include "lib_base.h"

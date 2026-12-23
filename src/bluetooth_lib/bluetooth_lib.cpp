@@ -2,7 +2,7 @@
  * @file bluetooth_lib.cpp
  * @brief Implementation file for BluetoothTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "bluetooth_lib.h"
 #include <iterator>

@@ -4,7 +4,7 @@
  *        Pi5 has 2x micro-HDMI ports (HDMI0/HDMI1), no DisplayPort.
  *        Supports 4K@60Hz on HDMI0, 4K@60Hz on HDMI1 simultaneously.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "display_interfaces.h"
 #include "../platform_rpi5.h"

@@ -3,7 +3,7 @@
  * @brief Implementation file for CameraInterfacesTesting class
  *        Target platform: Raspberry Pi 5 (BCM2712 + RP1)
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "camera_interfaces_lib.h"
 #include "../platform_rpi5.h"

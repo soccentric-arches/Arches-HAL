@@ -2,7 +2,7 @@
  * @file module_helpers.h
  * @brief Shared helper utilities for all HAL modules
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * Provides common patterns used across all 35 modules:
  * - Typed metric helpers

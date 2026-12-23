@@ -2,7 +2,7 @@
  * @file mipi_dsi_lib.h
  * @brief Header file for MipiDsiTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef MIPIDSITESTING_H
 #define MIPIDSITESTING_H
 #include "lib_base.h"

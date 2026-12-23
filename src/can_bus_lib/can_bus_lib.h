@@ -2,7 +2,7 @@
  * @file can_bus_lib.h
  * @brief Header file for CanBusTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef CANBUSTESTING_H
 #define CANBUSTESTING_H
 #include "lib_base.h"

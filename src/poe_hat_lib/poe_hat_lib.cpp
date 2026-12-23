@@ -11,7 +11,7 @@
  *
  * Tests use hwmon sysfs, I2C tools, ethtool, vcgencmd, and thermal sysfs.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 
 #include "poe_hat_lib.h"

@@ -2,7 +2,7 @@
  * @file uart_lib.cpp
  * @brief Implementation file for UartTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "uart_lib.h"
 #include <iterator>

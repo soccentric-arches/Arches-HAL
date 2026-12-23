@@ -4,7 +4,7 @@
  *        Pi5 watchdog: RP1 hardware watchdog, exposed as /dev/watchdog0.
  *        Reset reason available via vcgencmd get_throttled and dmesg.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "watchdog_and_reset_lib.h"
 #include "../platform_rpi5.h"

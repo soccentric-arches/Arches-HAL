@@ -7,7 +7,7 @@
  * audio, HID). Uses Linux sysfs (/sys/bus/usb), udev, and standard utilities
  * (lsusb).
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "usb_lib.h"
 #include "../platform_rpi5.h"

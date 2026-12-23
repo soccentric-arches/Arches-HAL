@@ -9,7 +9,7 @@
  *          - "DMA engine" → BCM2712 DMA controllers
  *          - "Computer vision" → V4L2 ISP (bcm2835-isp) + OpenCV + TFLite
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 
 #include "vision_accelerator_lib.h"

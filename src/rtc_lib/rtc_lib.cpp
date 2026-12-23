@@ -2,7 +2,7 @@
  * @file rtc_lib.cpp
  * @brief Implementation file for RtcTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "rtc_lib.h"
 #include <algorithm>

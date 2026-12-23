@@ -2,7 +2,7 @@
  * @file uart_lib.h
  * @brief Header file for UartTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef UARTTESTING_H
 #define UARTTESTING_H
 #include "lib_base.h"

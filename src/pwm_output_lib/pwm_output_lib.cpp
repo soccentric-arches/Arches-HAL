@@ -2,7 +2,7 @@
  * @file pwm_output_lib.cpp
  * @brief Implementation file for PwmOutputTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "pwm_output_lib.h"
 #include <iterator>

@@ -2,7 +2,7 @@
  * @file sense_hat_lib.h
  * @brief Header file for SenseHatTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef SENSEHATTESTING_H
 #define SENSEHATTESTING_H
 #include "lib_base.h"

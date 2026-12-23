@@ -2,7 +2,7 @@
  * @file sd_card_lib.cpp
  * @brief Implementation file for SdCardTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "sd_card_lib.h"
 #include <iterator>

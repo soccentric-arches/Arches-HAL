@@ -2,7 +2,7 @@
  * @file thermal_management_lib.cpp
  * @brief Implementation file for ThermalManagementTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  *
  * Improvements implemented:
  * - Injected ThermalZoneProvider for deterministic testing

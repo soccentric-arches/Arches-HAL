@@ -6,7 +6,7 @@
  *        bandwidth + storage), and Pi5-specific AI/sensor-fusion pipelines
  *        using libcamera, GStreamer, TFLite, and OpenCV.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 
 #include "system_integration_lib.h"

@@ -2,7 +2,7 @@
  * @file analog_input_lib.cpp
  * @brief Implementation file for AnalogInputTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "analog_input_lib.h"
 #include <iterator>

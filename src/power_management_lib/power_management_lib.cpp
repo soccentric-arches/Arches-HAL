@@ -5,7 +5,7 @@
  * recommended). No 12V ASIL rails (Jetson concept). No battery. 5V supply rail
  * only.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "power_management_lib.h"
 #include "../platform_rpi5.h"

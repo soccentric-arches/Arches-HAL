@@ -2,7 +2,7 @@
  * @file emmc_lib.cpp
  * @brief Implementation file for EmmcTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 
 #include "emmc_lib.h"
 #include <iterator>

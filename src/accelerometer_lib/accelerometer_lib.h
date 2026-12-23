@@ -2,7 +2,7 @@
  * @file accelerometer_lib.h
  * @brief Header file for AccelerometerTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef ACCELEROMETERTTESTING_H
 #define ACCELEROMETERTTESTING_H
 #include "lib_base.h"

@@ -12,7 +12,7 @@
  *
  * All paths are accessed via Linux sysfs / IIO / evdev.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 
 #include "sense_hat_lib.h"

@@ -6,7 +6,7 @@
  *        Physical tests (humidity chamber, vibration table, EMI/EMC lab) are
  *        documented but cannot be performed programmatically.
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC
+ * @copyright (C) SOCCENTRIC LLC
  */
 
 #include "environmental_lib.h"

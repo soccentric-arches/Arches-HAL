@@ -2,7 +2,7 @@
  * @file emmc_lib.h
  * @brief Header file for EmmcTesting class
  * @author sandesh ghimire
- * @copyright (C) Soccentric LLC */
+ * @copyright (C) SOCCENTRIC LLC */
 #ifndef EMMCTESTING_H
 #define EMMCTESTING_H
 #include "lib_base.h"
